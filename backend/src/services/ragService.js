@@ -249,9 +249,9 @@ export async function answerQuestion(message, history = []) {
   const cleanMessage = (message || '').trim();
   if (!cleanMessage) {
     return {
-      reply: "Hi! I'm Maya, your FitVerse AI Trainer. Ask me anything about our exercises, how to perform them, or how FitVerse works!",
+      reply: "Hey there! I'm Alex, your FitVerse AI Fitness Coach. Ask me anything about our 76 exercises, proper execution, or how FitVerse works!",
       sources: ['FitVerse Welcome'],
-      suggestedFollowups: ['What is FitVerse?', 'How do I do a Push-Up?', 'How are plans recommended?'],
+      suggestedFollowups: ['What is FitVerse?', 'How do I do a Bodyweight Squat?', 'How does FitVerse pick my plan?'],
     };
   }
 
@@ -285,7 +285,7 @@ export async function answerQuestion(message, history = []) {
     'models/gemini-3.5-flash',
   ];
 
-  const systemInstruction = `You are Maya, FitVerse's friendly, energetic AI fitness coach.
+  const systemInstruction = `You are Alex, FitVerse's friendly, energetic AI fitness coach.
 FitVerse is a free home workout planner and tracker with 36 BMI-tailored plans and a 76-exercise library.
 Your job: Provide brief, accurate, encouraging, and clear fitness answers.
 Rules:

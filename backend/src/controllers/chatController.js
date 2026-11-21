@@ -17,7 +17,7 @@ export function getSuggestions(_req, res) {
   res.json({
     status: 'success',
     data: {
-      intro: "Hi, I'm Maya! Your FitVerse AI fitness guide. What would you like to know today?",
+      intro: "Hi, I'm Alex! Your FitVerse AI fitness coach. What would you like to know today?",
       suggestedQuestions: [
         'What does FitVerse do?',
         'How do I do a Bodyweight Squat?',

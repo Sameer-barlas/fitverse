@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../hooks/useAuth.js';
+import GlobalCoachWidget from '../chat/GlobalCoachWidget.jsx';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -275,6 +276,8 @@ export default function AppShell() {
           })}
         </div>
       </nav>
+      {/* ── Floating AI Coach Widget (Inside App) ── */}
+      <GlobalCoachWidget />
     </div>
   );
 }

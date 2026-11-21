@@ -25,6 +25,7 @@ export default [
         fetch: 'readonly',
         URLSearchParams: 'readonly',
         localStorage: 'readonly',
+        IntersectionObserver: 'readonly',
       },
     },
     plugins: {
@@ -33,7 +34,7 @@ export default [
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^_' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
       'no-undef': 'error',
     },
   },

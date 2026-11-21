@@ -1,6 +1,5 @@
 import { Profile } from '../models/Profile.js';
 import { WorkoutPlan } from '../models/WorkoutPlan.js';
-import { Exercise } from '../models/Exercise.js';
 import { ApiError } from '../utils/ApiError.js';
 import { getAgeBand } from './bmiService.js';
 

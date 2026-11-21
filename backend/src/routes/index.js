@@ -6,6 +6,7 @@ import exerciseRoutes from './exerciseRoutes.js';
 import planRoutes from './planRoutes.js';
 import logRoutes from './logRoutes.js';
 import statsRoutes from './statsRoutes.js';
+import chatRoutes from './chatRoutes.js';
 
 const router = Router();
 
@@ -16,5 +17,6 @@ router.use('/exercises', exerciseRoutes);
 router.use('/plans', planRoutes);
 router.use('/logs', logRoutes);
 router.use('/stats', statsRoutes);
+router.use('/chat', chatRoutes);
 
 export default router;

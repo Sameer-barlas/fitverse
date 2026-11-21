@@ -31,3 +31,19 @@ export const authLimiter = rateLimit({
     });
   },
 });
+
+export const chatLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: process.env.NODE_ENV === 'production' ? 40 : 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => process.env.NODE_ENV === 'test' && !req.headers['x-test-rate-limit'],
+  handler: (_req, res) => {
+    res.status(429).json({
+      error: {
+        code: 'RATE_LIMITED',
+        message: 'You are chatting too quickly! Please wait a moment before sending another message.',
+      },
+    });
+  },
+});

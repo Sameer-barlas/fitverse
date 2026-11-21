@@ -1,5 +1,4 @@
 import { WorkoutPlan } from '../models/WorkoutPlan.js';
-import { Exercise } from '../models/Exercise.js';
 import { ApiError } from '../utils/ApiError.js';
 import { getRecommendedPlanForUser, PLAN_EXERCISE_SELECT } from '../services/planService.js';
 

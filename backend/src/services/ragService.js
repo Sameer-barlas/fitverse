@@ -17,36 +17,36 @@ try {
   console.warn('Could not load exercises.selected.json directly:', err.message);
 }
 
-// FitVerse Knowledge Base
+// Fytrova Knowledge Base
 const PLATFORM_KNOWLEDGE = [
   {
-    topic: 'about_fitverse',
-    keywords: ['fitverse', 'what is', 'what does', 'app', 'platform', 'purpose', 'about'],
-    title: 'What is FitVerse?',
+    topic: 'about_fytrova',
+    keywords: ['fytrova', 'what is', 'what does', 'app', 'platform', 'purpose', 'about'],
+    title: 'What is Fytrova?',
     content:
-      'FitVerse is a modern, free home fitness platform and workout tracker. It calculates your BMI and age band to recommend a personalized 3-, 4-, or 5-day workout plan. It features 36 customized plans, a 76-exercise library with form instructions, an interactive workout logger with live timer, and visual progress analytics.',
-    suggested: ['How does FitVerse choose my plan?', 'How do I log a workout?', 'Is FitVerse completely free?'],
+      'Fytrova is a modern, free home fitness platform and workout tracker. It calculates your BMI and age band to recommend a personalized 3-, 4-, or 5-day workout plan. It features 36 customized plans, a 76-exercise library with form instructions, an interactive workout logger with live timer, and visual progress analytics.',
+    suggested: ['How does Fytrova choose my plan?', 'How do I log a workout?', 'Is Fytrova completely free?'],
   },
   {
     topic: 'personalized_plans',
     keywords: ['plan', 'recommend', 'bmi', 'how choose', 'algorithm', 'schedule', 'split', 'tailored', 'custom'],
-    title: 'How FitVerse Recommends Workout Plans',
+    title: 'How Fytrova Recommends Workout Plans',
     content:
-      'FitVerse assigns one of 36 deterministic plans tailored to your body by evaluating: 1) BMI category (underweight, normal, overweight, obese), 2) Experience level (beginner, intermediate, advanced), and 3) Age group (adult 18-39, midlife 40-54, senior 55+). Each plan features home-friendly exercises, balanced push/pull/leg movements, and progressive overload.',
+      'Fytrova assigns one of 36 deterministic plans tailored to your body by evaluating: 1) BMI category (underweight, normal, overweight, obese), 2) Experience level (beginner, intermediate, advanced), and 3) Age group (adult 18-39, midlife 40-54, senior 55+). Each plan features home-friendly exercises, balanced push/pull/leg movements, and progressive overload.',
     suggested: ['Can I choose my own exercises?', 'What exercises are included?', 'How do I change my fitness level?'],
   },
   {
     topic: 'pricing_cost',
     keywords: ['cost', 'free', 'price', 'subscription', 'credit card', 'pay', 'trial'],
-    title: 'Is FitVerse Free?',
+    title: 'Is Fytrova Free?',
     content:
-      'Yes, FitVerse is 100% free! All 36 workout plans, 76 exercise guides, workout logger, BMI assessment, and progress charts are accessible with no paywalls and no credit card required.',
-    suggested: ['What features are free?', 'How do I create an account?', 'What is FitVerse?'],
+      'Yes, Fytrova is 100% free! All 36 workout plans, 76 exercise guides, workout logger, BMI assessment, and progress charts are accessible with no paywalls and no credit card required.',
+    suggested: ['What features are free?', 'How do I create an account?', 'What is Fytrova?'],
   },
   {
     topic: 'workout_logging',
     keywords: ['log', 'track', 'record', 'reps', 'weight', 'sets', 'history', 'timer'],
-    title: 'Workout Logging in FitVerse',
+    title: 'Workout Logging in Fytrova',
     content:
       'You can start any day of your recommended plan or build a custom session in the Workout Logger. Log your sets, reps, weight (kg), and track your rest timer. When completed, your session automatically syncs to your history and updates your total volume, streak, and charts.',
     suggested: ['Where can I see my progress?', 'Can I add custom exercises?', 'How do I start a workout?'],
@@ -54,18 +54,18 @@ const PLATFORM_KNOWLEDGE = [
   {
     topic: 'analytics_progress',
     keywords: ['progress', 'charts', 'analytics', 'volume', 'streak', 'radar', 'stats'],
-    title: 'FitVerse Progress & Analytics',
+    title: 'Fytrova Progress & Analytics',
     content:
-      'FitVerse tracks your consistency with an interactive activity grid, calculates total volume (kg lifted) week-over-week, tracks active weekly streaks, and displays a muscle group distribution chart to ensure balanced physique development.',
-    suggested: ['How is total volume calculated?', 'What is weekly streak?', 'What is FitVerse?'],
+      'Fytrova tracks your consistency with an interactive activity grid, calculates total volume (kg lifted) week-over-week, tracks active weekly streaks, and displays a muscle group distribution chart to ensure balanced physique development.',
+    suggested: ['How is total volume calculated?', 'What is weekly streak?', 'What is Fytrova?'],
   },
   {
     topic: 'safety_disclaimer',
     keywords: ['doctor', 'medical', 'safe', 'injury', 'pain', 'disclaimer', 'health'],
     title: 'Health & Safety Guidance',
     content:
-      'FitVerse provides general fitness training suggestions and is not medical advice. BMI is an informative baseline but does not measure individual muscle mass or body composition. Always warm up, prioritize strict form over heavy weight, and consult a physician before starting a new fitness routine.',
-    suggested: ['How do I avoid workout injuries?', 'How do I do a Bodyweight Squat?', 'What is FitVerse?'],
+      'Fytrova provides general fitness training suggestions and is not medical advice. BMI is an informative baseline but does not measure individual muscle mass or body composition. Always warm up, prioritize strict form over heavy weight, and consult a physician before starting a new fitness routine.',
+    suggested: ['How do I avoid workout injuries?', 'How do I do a Bodyweight Squat?', 'What is Fytrova?'],
   },
 ];
 
@@ -199,13 +199,13 @@ export function retrieveContext(query) {
     suggested = [
       `What muscles do ${topExercises[0].name} work?`,
       `How many reps should I do for ${topExercises[0].name}?`,
-      'What is FitVerse?',
+      'What is Fytrova?',
     ];
   }
 
   if (bestFaq && maxFaqScore >= 8) {
-    sources.unshift(`FitVerse: ${bestFaq.title}`);
-    contextParts.unshift(`[FitVerse FAQ: ${bestFaq.title}]\n${bestFaq.content}`);
+    sources.unshift(`Fytrova: ${bestFaq.title}`);
+    contextParts.unshift(`[Fytrova FAQ: ${bestFaq.title}]\n${bestFaq.content}`);
     if (suggested.length === 0) {
       suggested = bestFaq.suggested;
     }
@@ -213,7 +213,7 @@ export function retrieveContext(query) {
 
   // Fallback generic suggestion if empty
   if (suggested.length === 0) {
-    suggested = ['What is FitVerse?', 'How to do a Bodyweight Squat?', 'How are plans recommended?'];
+    suggested = ['What is Fytrova?', 'How to do a Bodyweight Squat?', 'How are plans recommended?'];
   }
 
   return {
@@ -241,7 +241,7 @@ function generateRuleBasedReply(query, ragResult) {
     return bestFaq.content;
   }
 
-  return "FitVerse provides personalized 3-, 4-, or 5-day home workout plans based on your BMI, age band, and experience level. You can also explore our 76-exercise library, log your daily workouts with rest timers, and track your strength progress!";
+  return "Fytrova provides personalized 3-, 4-, or 5-day home workout plans based on your BMI, age band, and experience level. You can also explore our 76-exercise library, log your daily workouts with rest timers, and track your strength progress!";
 }
 
 // Main RAG answer generator
@@ -249,9 +249,9 @@ export async function answerQuestion(message, history = []) {
   const cleanMessage = (message || '').trim();
   if (!cleanMessage) {
     return {
-      reply: "Hey there! I'm Alex, your FitVerse AI Fitness Coach. Ask me anything about our 76 exercises, proper execution, or how FitVerse works!",
-      sources: ['FitVerse Welcome'],
-      suggestedFollowups: ['What is FitVerse?', 'How do I do a Bodyweight Squat?', 'How does FitVerse pick my plan?'],
+      reply: "Hey there! I'm Alex, your Fytrova AI Fitness Coach. Ask me anything about our 76 exercises, proper execution, or how Fytrova works!",
+      sources: ['Fytrova Welcome'],
+      suggestedFollowups: ['What is Fytrova?', 'How do I do a Bodyweight Squat?', 'How does Fytrova pick my plan?'],
     };
   }
 
@@ -271,7 +271,7 @@ export async function answerQuestion(message, history = []) {
     const fallbackReply = generateRuleBasedReply(cleanMessage, rag);
     const result = {
       reply: fallbackReply,
-      sources: rag.sources.length ? rag.sources : ['FitVerse Knowledge'],
+      sources: rag.sources.length ? rag.sources : ['Fytrova Knowledge'],
       suggestedFollowups: rag.suggestedFollowups,
     };
     queryCache.set(cacheKey, result);
@@ -285,17 +285,17 @@ export async function answerQuestion(message, history = []) {
     'models/gemini-3.5-flash',
   ];
 
-  const systemInstruction = `You are Alex, FitVerse's friendly, energetic AI fitness coach.
-FitVerse is a free home workout planner and tracker with 36 BMI-tailored plans and a 76-exercise library.
+  const systemInstruction = `You are Alex, Fytrova's friendly, energetic AI fitness coach.
+Fytrova is a free home workout planner and tracker with 36 BMI-tailored plans and a 76-exercise library.
 Your job: Provide brief, accurate, encouraging, and clear fitness answers.
 Rules:
 1. Keep your reply concise (2 to 4 sentences or a clean bullet list). Fit users reading on mobile screens!
-2. Prioritize accuracy using the provided FitVerse context.
+2. Prioritize accuracy using the provided Fytrova context.
 3. If an exercise is asked about, give the primary form tip or instructions clearly.
 4. If health/medical questions arise, remind them politely to consult a healthcare provider.
 5. Do NOT output markdown headers (# or ##); use bold text, bullet points, or concise numbered lists.`;
 
-  const promptContent = `Retrieved Context:\n${rag.context || 'FitVerse is a personalized home fitness planner and workout tracking platform.'}\n\nUser Question: ${cleanMessage}`;
+  const promptContent = `Retrieved Context:\n${rag.context || 'Fytrova is a personalized home fitness planner and workout tracking platform.'}\n\nUser Question: ${cleanMessage}`;
 
   for (const model of modelsToTry) {
     try {
@@ -339,7 +339,7 @@ Rules:
       if (generatedText) {
         const result = {
           reply: generatedText,
-          sources: rag.sources.length ? rag.sources : ['FitVerse Knowledge'],
+          sources: rag.sources.length ? rag.sources : ['Fytrova Knowledge'],
           suggestedFollowups: rag.suggestedFollowups,
           exercise: rag.topExercise
             ? {
@@ -369,7 +369,7 @@ Rules:
   const fallbackReply = generateRuleBasedReply(cleanMessage, rag);
   const fallbackResult = {
     reply: fallbackReply,
-    sources: rag.sources.length ? rag.sources : ['FitVerse Knowledge'],
+    sources: rag.sources.length ? rag.sources : ['Fytrova Knowledge'],
     suggestedFollowups: rag.suggestedFollowups,
   };
   queryCache.set(cacheKey, fallbackResult);

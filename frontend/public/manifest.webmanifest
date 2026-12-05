@@ -1,0 +1,9 @@
+{
+  "name": "Fytrova - Smart Workout Planner & Tracker",
+  "short_name": "Fytrova",
+  "description": "Fytrova is a smart workout planner and tracker offering personalized BMI- and age-based home workout plans, a 76-exercise library, session logging, and progress analytics.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F17",
+  "theme_color": "#6366F1"
+}

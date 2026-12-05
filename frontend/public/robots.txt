@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fytrova.vercel.app/sitemap.xml

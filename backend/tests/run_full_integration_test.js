@@ -25,7 +25,7 @@ function fail(name, error) {
 
 async function runIntegrationSuite() {
   console.log('====================================================');
-  console.log('       FITVERSE FULL INTEGRATION TEST SUITE         ');
+  console.log('       FYTROVA FULL INTEGRATION TEST SUITE          ');
   console.log('====================================================');
 
   console.log('Connecting to MongoDB Atlas for state verification...');
@@ -229,7 +229,7 @@ async function runIntegrationSuite() {
     }
 
     const testTimestamp = Date.now();
-    const testEmail = `e2e_athlete_${testTimestamp}@fitverse.test`;
+    const testEmail = `e2e_athlete_${testTimestamp}@fytrova.test`;
     const testPassword = 'SecurePassword123!';
     const testName = 'E2E Athlete';
 
@@ -270,7 +270,7 @@ async function runIntegrationSuite() {
     // Test Login validation error
     await send('Page.navigate', { url: 'http://localhost:5173/login' });
     await waitForSelector('#login-email');
-    await type('#login-email', 'nonexistent_athlete@fitverse.test');
+    await type('#login-email', 'nonexistent_athlete@fytrova.test');
     await type('#login-password', 'WrongPassword123!');
     await click('button[type="submit"]');
     await waitFor('Boolean(document.querySelector("[role=\'alert\']"))');

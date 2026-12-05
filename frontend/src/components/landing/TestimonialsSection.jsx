@@ -6,7 +6,7 @@ const testimonials = [
     role: 'Beginner · Age 24',
     avatar: 'AR',
     color: '#818cf8',
-    text: 'I had zero gym experience. FitVerse gave me a 3-day home plan that actually matched my fitness level — no guesswork, just real results.',
+    text: 'I had zero gym experience. Fytrova gave me a 3-day home plan that actually matched my fitness level — no guesswork, just real results.',
   },
   {
     name: 'James Okoye',
@@ -27,14 +27,14 @@ const testimonials = [
     role: 'Beginner · Age 42',
     avatar: 'CM',
     color: '#34d399',
-    text: "At 42 I thought fitness apps weren't for me. FitVerse is different — it actually knows I'm not 25 and plans accordingly.",
+    text: "At 42 I thought fitness apps weren't for me. Fytrova is different — it actually knows I'm not 25 and plans accordingly.",
   },
   {
     name: 'Sophie Turner',
     role: 'Intermediate · Age 26',
     avatar: 'ST',
     color: '#38bdf8',
-    text: "Logging workouts used to feel tedious. FitVerse pre-fills my plan day and I'm done in 30 seconds. Complete game changer.",
+    text: "Logging workouts used to feel tedious. Fytrova pre-fills my plan day and I'm done in 30 seconds. Complete game changer.",
   },
   {
     name: 'Liam Chen',
@@ -69,7 +69,7 @@ export default function TestimonialsSection() {
             Real Members
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-            Loved by FitVerse Athletes
+            Loved by Fytrova Athletes
           </h2>
           <p className="mt-4 text-base max-w-md mx-auto" style={{ color: 'rgba(255,255,255,0.45)' }}>
             Real reviews from real people transforming their health at home.

@@ -7,7 +7,7 @@ import HeroSection from '../components/landing/HeroSection.jsx';
 import FeaturesSection from '../components/landing/FeaturesSection.jsx';
 import StatsSection from '../components/landing/StatsSection.jsx';
 import HowItWorksSection from '../components/landing/HowItWorksSection.jsx';
-import WhyFitverseSection from '../components/landing/WhyFitverseSection.jsx';
+import WhyFytrovaSection from '../components/landing/WhyFytrovaSection.jsx';
 import TestimonialsSection from '../components/landing/TestimonialsSection.jsx';
 import FaqSection from '../components/landing/FaqSection.jsx';
 import CtaBannerSection from '../components/landing/CtaBannerSection.jsx';
@@ -41,7 +41,7 @@ export default function LandingPage() {
               <Dumbbell className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-lg font-bold tracking-tight text-white">FitVerse</span>
+              <span className="text-lg font-bold tracking-tight text-white">Fytrova</span>
             </div>
           </div>
 
@@ -104,7 +104,7 @@ export default function LandingPage() {
         <StatsSection />
         <div id="features"><FeaturesSection /></div>
         <div id="how-it-works"><HowItWorksSection /></div>
-        <WhyFitverseSection />
+        <WhyFytrovaSection />
         <TestimonialsSection />
         <div id="faq"><FaqSection /></div>
         <CtaBannerSection user={user} />
@@ -128,7 +128,7 @@ export default function LandingPage() {
               >
                 <Dumbbell className="h-4 w-4" />
               </div>
-              <span className="text-sm font-bold text-white">FitVerse</span>
+              <span className="text-sm font-bold text-white">Fytrova</span>
             </div>
 
             {/* Links */}
@@ -142,7 +142,7 @@ export default function LandingPage() {
 
             {/* Disclaimer */}
             <p className="text-xs text-center sm:text-right max-w-xs" style={{ color: 'rgba(255,255,255,0.25)' }}>
-              FitVerse provides general fitness information and is not medical advice.
+              Fytrova provides general fitness information and is not medical advice.
               Consult a physician before starting a new exercise programme.
             </p>
           </div>

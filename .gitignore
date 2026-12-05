@@ -19,6 +19,9 @@ frontend/.env
 !backend/.env.example
 !frontend/.env.example
 
+# Vercel
+.vercel
+
 # Logs
 logs
 *.log
@@ -30,6 +33,8 @@ pnpm-debug.log*
 # Testing & Coverage
 coverage/
 .nyc_output
+test-results/
+playwright-report/
 
 # Editor & OS files
 .DS_Store

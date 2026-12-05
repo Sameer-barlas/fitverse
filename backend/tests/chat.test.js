@@ -12,14 +12,14 @@ describe('Chat & RAG API', () => {
     expect(result.context).toContain('Target Muscles');
   });
 
-  it('retrieveContext finds FitVerse platform info for general questions', () => {
-    const result = retrieveContext('What is FitVerse and is it free?');
+  it('retrieveContext finds Fytrova platform info for general questions', () => {
+    const result = retrieveContext('What is Fytrova and is it free?');
     expect(result.bestFaq).toBeTruthy();
-    expect(result.context).toContain('FitVerse');
+    expect(result.context).toContain('Fytrova');
   });
 
   it('answerQuestion generates a clear, helpful reply with sources', async () => {
-    const res = await answerQuestion('What does FitVerse do?');
+    const res = await answerQuestion('What does Fytrova do?');
     expect(res.reply).toBeTruthy();
     expect(typeof res.reply).toBe('string');
     expect(res.sources.length).toBeGreaterThan(0);

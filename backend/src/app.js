@@ -37,6 +37,7 @@ app.use(
       const cleanOrigin = origin.replace(/\/$/, '');
       if (
         configuredOrigins.includes(cleanOrigin) ||
+        cleanOrigin === 'https://fytrova.vercel.app' ||
         cleanOrigin.endsWith('.vercel.app') ||
         cleanOrigin === 'http://localhost:5173' ||
         cleanOrigin === 'http://localhost:3000' ||
@@ -65,7 +66,7 @@ app.use(
 app.get('/', (_req, res) => {
   res.json({
     status: 'success',
-    message: 'FitVerse Backend API is running',
+    message: 'Fytrova Backend API is running',
     health: '/api/health',
   });
 });

@@ -17,12 +17,12 @@ export function getSuggestions(_req, res) {
   res.json({
     status: 'success',
     data: {
-      intro: "Hi, I'm Alex! Your FitVerse AI fitness coach. What would you like to know today?",
+      intro: "Hi, I'm Alex! Your Fytrova AI fitness coach. What would you like to know today?",
       suggestedQuestions: [
-        'What does FitVerse do?',
+        'What does Fytrova do?',
         'How do I do a Bodyweight Squat?',
-        'How does FitVerse pick my plan?',
-        'Is FitVerse completely free?',
+        'How does Fytrova pick my plan?',
+        'Is Fytrova completely free?',
         'How do I perform Push-Ups properly?',
       ],
     },

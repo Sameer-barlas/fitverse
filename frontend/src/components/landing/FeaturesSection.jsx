@@ -66,7 +66,7 @@ export default function FeaturesSection() {
           Built for Real Results
         </h2>
         <p className="mt-4 max-w-xl mx-auto text-base" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          Every feature in FitVerse is designed around one goal — helping you train consistently and
+          Every feature in Fytrova is designed around one goal — helping you train consistently and
           progress measurably with zero clutter.
         </p>
       </div>

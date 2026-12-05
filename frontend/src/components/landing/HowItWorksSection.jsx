@@ -13,7 +13,7 @@ const steps = [
     step: '02',
     title: 'Set Up Your Profile',
     description:
-      'Enter your age, height, weight, and experience level. FitVerse computes your BMI and matches your plan.',
+      'Enter your age, height, weight, and experience level. Fytrova computes your BMI and matches your plan.',
     color: '#a78bfa',
   },
   {

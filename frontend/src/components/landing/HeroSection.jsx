@@ -53,7 +53,7 @@ export default function HeroSection({ user }) {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08] mb-6">
-            Train Smarter.
+            Fytrova: Train Smarter.
             <br />
             <span
               className="text-transparent bg-clip-text"

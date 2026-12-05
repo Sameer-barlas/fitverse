@@ -40,7 +40,7 @@ const highlights = [
   },
 ];
 
-export default function WhyFitverseSection() {
+export default function WhyFytrovaSection() {
   const [headingRef, headingVisible] = useScrollAnimation(0.1);
 
   return (
@@ -61,14 +61,14 @@ export default function WhyFitverseSection() {
               color: '#a78bfa',
             }}
           >
-            Why FitVerse
+            Why Fytrova
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight">
             More Than Just a Workout App
           </h2>
         </div>
         <p className="lg:w-2/3 text-base sm:text-lg leading-relaxed self-center" style={{ color: 'rgba(255,255,255,0.5)' }}>
-          Most fitness apps give you generic cookie-cutter plans. FitVerse is different — every plan is
+          Most fitness apps give you generic cookie-cutter plans. Fytrova is different — every plan is
           computed directly from your body profile, so you're not following someone else's routine. You're
           following <span className="text-white font-semibold">your own</span>.
         </p>

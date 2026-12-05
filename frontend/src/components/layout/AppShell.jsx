@@ -66,7 +66,7 @@ export default function AppShell() {
             <Dumbbell className="h-4.5 w-4.5" />
           </div>
           <div>
-            <span className="text-lg font-bold tracking-tight text-white">FitVerse</span>
+            <span className="text-lg font-bold tracking-tight text-white">Fytrova</span>
             <div
               className="text-[10px] font-bold tracking-widest uppercase -mt-0.5"
               style={{ color: 'rgba(167,139,250,0.7)' }}
@@ -201,7 +201,7 @@ export default function AppShell() {
           >
             <Dumbbell className="h-4 w-4" />
           </div>
-          <span className="font-bold text-base text-white">FitVerse</span>
+          <span className="font-bold text-base text-white">Fytrova</span>
         </div>
         <button
           type="button"
@@ -226,7 +226,7 @@ export default function AppShell() {
           style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
         >
           <div className="max-w-[1280px] mx-auto text-center text-xs" style={{ color: 'rgba(255,255,255,0.2)' }}>
-            FitVerse provides general fitness information and is not medical advice. Consult a
+            Fytrova provides general fitness information and is not medical advice. Consult a
             physician before starting a new exercise program.
           </div>
         </footer>

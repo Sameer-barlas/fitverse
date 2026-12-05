@@ -1,6 +1,8 @@
-# FitVerse — Personal Fitness & Workout Tracker (MERN)
+# Fytrova — Personal Fitness & Workout Tracker (MERN)
 
-FitVerse is a full-stack MERN workout planner and tracker featuring server-calculated BMI and age-band classification, **36 deterministic workout plans** (4 BMI categories × 3 experience levels × 3 age bands), a **76-exercise home-friendly library** with step-by-step instructions and images, a custom and plan-prefilled workout session logger, and progress analytics powered by Recharts.
+Fytrova is a full-stack MERN workout planner and tracker featuring server-calculated BMI and age-band classification, **36 deterministic workout plans** (4 BMI categories × 3 experience levels × 3 age bands), a **76-exercise home-friendly library** with step-by-step instructions and images, a custom and plan-prefilled workout session logger, and progress analytics powered by Recharts.
+
+Production URL: https://fytrova.vercel.app/
 
 ---
 

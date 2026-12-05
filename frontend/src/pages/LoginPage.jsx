@@ -60,7 +60,7 @@ export default function LoginPage() {
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#10B981] to-[#059669] text-white shadow-lg shadow-[#10B981]/30">
               <Dumbbell className="h-6 w-6" />
             </div>
-            <span className="text-2xl font-bold text-[#F9FAFB]">FitVerse</span>
+            <span className="text-2xl font-bold text-[#F9FAFB]">Fytrova</span>
           </Link>
           <h1 className="text-2xl font-bold text-[#F9FAFB]">Welcome back</h1>
           <p className="mt-1 text-sm text-[#9CA3AF]">

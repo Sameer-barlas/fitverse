@@ -4,15 +4,15 @@ import { ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    q: 'Is FitVerse completely free?',
-    a: 'Yes — FitVerse is 100% free. No subscription, no hidden paywalls, no credit card required. Create an account and start training in under a minute.',
+    q: 'Is Fytrova completely free?',
+    a: 'Yes — Fytrova is 100% free. No subscription, no hidden paywalls, no credit card required. Create an account and start training in under a minute.',
   },
   {
     q: 'Do I need any gym equipment?',
     a: 'Most exercises use bodyweight only. Some plans include optional dumbbell or resistance-band movements, but every exercise has a bodyweight alternative.',
   },
   {
-    q: 'How does FitVerse choose my plan?',
+    q: 'How does Fytrova choose my plan?',
     a: 'We compute your BMI from your height and weight, combine it with your age and self-reported experience level, then match you to one of 36 deterministic training splits.',
   },
   {
@@ -21,11 +21,11 @@ const faqs = [
   },
   {
     q: 'What if I miss a workout day?',
-    a: "Life happens. FitVerse tracks your 28-day consistency but doesn't penalise you. Just pick up where you left off — the plan will always be there.",
+    a: "Life happens. Fytrova tracks your 28-day consistency but doesn't penalise you. Just pick up where you left off — the plan will always be there.",
   },
   {
     q: 'Is this medical advice?',
-    a: 'FitVerse provides general fitness information only. Consult a physician before starting any new exercise programme, especially if you have existing health conditions.',
+    a: 'Fytrova provides general fitness information only. Consult a physician before starting any new exercise programme, especially if you have existing health conditions.',
   },
 ];
 

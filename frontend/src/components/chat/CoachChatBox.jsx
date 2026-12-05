@@ -15,10 +15,10 @@ import {
 import { sendChatMessage } from '../../api/chatApi.js';
 
 const QUICK_PROMPTS = [
-  'What does FitVerse do?',
+  'What does Fytrova do?',
   'How do I do a Bodyweight Squat?',
-  'How does FitVerse pick my plan?',
-  'Is FitVerse completely free?',
+  'How does Fytrova pick my plan?',
+  'Is Fytrova completely free?',
 ];
 
 const GUIDELINES = [
@@ -28,8 +28,8 @@ const GUIDELINES = [
     badge: 'BMI & Age-Aware',
     accent: '#818cf8',
     summary:
-      'FitVerse assigns one of 36 deterministic plans tailored to your BMI category and age bracket. Joint-friendly modifications are prioritized for higher BMI bands.',
-    prompt: 'How does FitVerse calculate and choose my personalized workout plan?',
+      'Fytrova assigns one of 36 deterministic plans tailored to your BMI category and age bracket. Joint-friendly modifications are prioritized for higher BMI bands.',
+    prompt: 'How does Fytrova calculate and choose my personalized workout plan?',
   },
   {
     icon: Dumbbell,
@@ -114,12 +114,12 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
     {
       id: 'welcome',
       role: 'model',
-      text: "Hey there! 👋 I'm Alex, your FitVerse AI Fitness Coach. Ask me how to perform any of our 76 home exercises with proper form, or how FitVerse builds your personalized workout routine!",
-      sources: ['FitVerse Welcome'],
+      text: "Hey there! 👋 I'm Alex, your Fytrova AI Fitness Coach. Ask me how to perform any of our 76 home exercises with proper form, or how Fytrova builds your personalized workout routine!",
+      sources: ['Fytrova Welcome'],
       suggestedFollowups: [
-        'What does FitVerse do?',
+        'What does Fytrova do?',
         'How do I do a Bodyweight Squat?',
-        'Is FitVerse completely free?',
+        'Is Fytrova completely free?',
       ],
       time: 'Just now',
     },
@@ -202,9 +202,9 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
       const errorMsg = {
         id: (Date.now() + 1).toString(),
         role: 'model',
-        text: "I'm having a brief connection hiccup. Here's what you should know: FitVerse offers 36 tailored home plans, 76 guided exercises, and complete progress tracking — 100% free!",
-        sources: ['FitVerse Knowledge'],
-        suggestedFollowups: ['What is FitVerse?', 'How do I do a Push-Up?'],
+        text: "I'm having a brief connection hiccup. Here's what you should know: Fytrova offers 36 tailored home plans, 76 guided exercises, and complete progress tracking — 100% free!",
+        sources: ['Fytrova Knowledge'],
+        suggestedFollowups: ['What is Fytrova?', 'How do I do a Push-Up?'],
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, errorMsg]);
@@ -220,7 +220,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
         id: 'welcome',
         role: 'model',
         text: "Chat cleared! I'm Coach Alex. What exercise or fitness question can I help you crush today?",
-        sources: ['FitVerse AI'],
+        sources: ['Fytrova AI'],
         suggestedFollowups: QUICK_PROMPTS.slice(0, 3),
         time: 'Just now',
       },
@@ -460,7 +460,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask Alex about exercises or FitVerse..."
+                placeholder="Ask Alex about exercises or Fytrova..."
                 disabled={loading}
                 maxLength={400}
                 className="flex-1 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none transition-all"
@@ -493,7 +493,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
             </form>
 
             <div className="flex items-center justify-between text-[10px] text-gray-400 mt-2 px-1">
-              <span>⚡ Powered by FitVerse RAG &bull; Free guidance</span>
+              <span>⚡ Powered by Fytrova RAG &bull; Free guidance</span>
               {onClose && (
                 <button
                   type="button"
@@ -517,7 +517,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
                   <span>AI Trainee Guidelines</span>
                 </h4>
                 <p className="text-xs text-gray-400 mt-0.5">
-                  Core training principles built into FitVerse plans
+                  Core training principles built into Fytrova plans
                 </p>
               </div>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { MessageSquare, Sparkles } from 'lucide-react';
-import CoachChatBox from '../chat/CoachChatBox.jsx';
+
+const CoachChatBox = lazy(() => import('../chat/CoachChatBox.jsx'));
 
 export default function HeroAiChatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,6 +45,9 @@ export default function HeroAiChatbot() {
                   <img
                     src="/images/ai-trainer-male.jpg"
                     alt="Coach Alex"
+                    width="64"
+                    height="64"
+                    decoding="async"
                     className="w-full h-full object-cover object-top rounded-[14px]"
                   />
                 </div>
@@ -52,7 +56,7 @@ export default function HeroAiChatbot() {
 
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-sm sm:text-base font-bold text-white truncate">Coach Alex</h4>
+                  <h2 className="text-sm sm:text-base font-bold text-white truncate">Coach Alex</h2>
                   <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/25">
                     Online
                   </span>
@@ -66,6 +70,7 @@ export default function HeroAiChatbot() {
             {/* Messenger Open Toggle Button */}
             <button
               type="button"
+              aria-label="Ask Coach Alex"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsOpen(true);
@@ -87,7 +92,15 @@ export default function HeroAiChatbot() {
            EXPANDED CHATBOX VIEW (When opened)
            ══════════════════════════════════════════════════════════════ */
         <div className="h-[520px] sm:h-[550px] w-full">
-          <CoachChatBox onClose={() => setIsOpen(false)} />
+          <Suspense
+            fallback={
+              <div className="h-full w-full rounded-3xl border border-indigo-500/30 bg-[#0b1024] flex items-center justify-center text-xs text-indigo-200">
+                Loading Coach Alex...
+              </div>
+            }
+          >
+            <CoachChatBox onClose={() => setIsOpen(false)} />
+          </Suspense>
         </div>
       )}
     </div>

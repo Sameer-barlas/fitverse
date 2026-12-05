@@ -263,7 +263,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
 
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h4 className="text-sm font-bold text-white truncate">Coach Alex</h4>
+              <h2 className="text-sm font-bold text-white truncate">Coach Alex</h2>
               <span className="text-[10px] font-bold text-indigo-300 bg-indigo-500/20 px-1.5 py-0.2 rounded">
                 RAG AI
               </span>
@@ -512,10 +512,10 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
           <div>
             <div className="flex items-center justify-between mb-3">
               <div>
-                <h4 className="text-base font-black text-white tracking-tight flex items-center gap-2">
+                <h3 className="text-base font-black text-white tracking-tight flex items-center gap-2">
                   <BookOpen className="h-4 w-4 text-indigo-400" />
                   <span>AI Trainee Guidelines</span>
-                </h4>
+                </h3>
                 <p className="text-xs text-gray-400 mt-0.5">
                   Core training principles built into Fytrova plans
                 </p>
@@ -548,7 +548,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
                           {item.badge}
                         </span>
                       </div>
-                      <h5 className="text-xs font-bold text-white mb-0.5">{item.title}</h5>
+                      <h4 className="text-xs font-bold text-white mb-0.5">{item.title}</h4>
                       <p className="text-[11px] text-gray-300 leading-relaxed">
                         {item.summary}
                       </p>

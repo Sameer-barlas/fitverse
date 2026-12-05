@@ -3,17 +3,9 @@ import {
   ArrowRight,
   ShieldCheck,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import HeroAiChatbot from './HeroAiChatbot.jsx';
 
 export default function HeroSection({ user }) {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setMounted(true), 100);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <section className="relative overflow-hidden mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-24 lg:pt-20 lg:pb-28">
       {/* Dynamic Background gradient glows */}
@@ -34,11 +26,7 @@ export default function HeroSection({ user }) {
 
       <div className="relative grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         {/* Left Column: Copy & CTA (6 cols on lg) */}
-        <div
-          className={`lg:col-span-6 transition-all duration-700 ${
-            mounted ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
+        <div className="lg:col-span-6">
           {/* Badge */}
           <div
             className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium mb-7 shadow-sm"
@@ -124,11 +112,7 @@ export default function HeroSection({ user }) {
         </div>
 
         {/* Right Column: AI Coach Alex & Trainee Guidelines (6 cols on lg) */}
-        <div
-          className={`lg:col-span-6 relative w-full transition-all duration-1000 delay-200 ${
-            mounted ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-10 scale-95'
-          }`}
-        >
+        <div className="lg:col-span-6 relative w-full">
           <HeroAiChatbot />
         </div>
       </div>

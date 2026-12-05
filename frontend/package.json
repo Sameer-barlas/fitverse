@@ -10,6 +10,7 @@
     "lint": "eslint src"
   },
   "dependencies": {
+    "@react-oauth/google": "^0.13.5",
     "axios": "^1.8.0",
     "lucide-react": "^0.475.0",
     "react": "^19.0.0",

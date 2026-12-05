@@ -8,6 +8,7 @@ const SSR_AUTH_VALUE = {
   profile: null,
   loading: false,
   login: async () => null,
+  loginWithGoogle: async () => null,
   register: async () => null,
   logout: async () => {},
   setProfile: () => {},

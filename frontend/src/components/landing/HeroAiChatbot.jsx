@@ -43,7 +43,7 @@ export default function HeroAiChatbot() {
               <div className="relative shrink-0">
                 <div className="h-14 w-14 sm:h-16 sm:w-16 rounded-2xl overflow-hidden p-0.5 bg-gradient-to-tr from-indigo-500 via-purple-500 to-emerald-400 shadow-lg transition-transform duration-300 group-hover:scale-105">
                   <img
-                    src="/images/ai-trainer-male.jpg"
+                    src="/images/ai-trainer-male.webp"
                     alt="Coach Alex"
                     width="64"
                     height="64"

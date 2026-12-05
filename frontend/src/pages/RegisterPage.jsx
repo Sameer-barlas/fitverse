@@ -8,9 +8,10 @@ import Input from '../components/ui/Input.jsx';
 import PasswordInput from '../components/ui/PasswordInput.jsx';
 import Button from '../components/ui/Button.jsx';
 import ErrorBanner from '../components/ui/ErrorBanner.jsx';
+import GoogleSignInButton from '../components/auth/GoogleSignInButton.jsx';
 
 export default function RegisterPage() {
-  const { user, profile, register } = useAuth();
+  const { user, profile, register, loginWithGoogle } = useAuth();
   const navigate = useNavigate();
 
   const [name, setName] = useState('');
@@ -23,6 +24,21 @@ export default function RegisterPage() {
   if (user) {
     return <Navigate to={profile ? '/dashboard' : '/onboarding'} replace />;
   }
+
+  const handleGoogleCredential = async (credential) => {
+    setFieldErrors({});
+    setBannerError('');
+    setSubmitting(true);
+    try {
+      const data = await loginWithGoogle(credential);
+      toast.success(data?.profile ? 'Welcome back!' : "Account ready! Let's set up your profile.");
+      navigate(data?.profile ? '/dashboard' : '/onboarding', { replace: true });
+    } catch (err) {
+      setBannerError(err.message || 'Google sign-up failed');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -76,6 +92,12 @@ export default function RegisterPage() {
               <ErrorBanner message={bannerError} />
             </div>
           )}
+
+          <GoogleSignInButton
+            onCredential={handleGoogleCredential}
+            onError={setBannerError}
+            disabled={submitting}
+          />
 
           <form onSubmit={handleSubmit} className="space-y-4" noValidate>
             <Input

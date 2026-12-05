@@ -10,6 +10,11 @@ export async function loginUser(payload) {
   return res.data;
 }
 
+export async function googleAuthUser(credential) {
+  const res = await client.post('/auth/google', { credential });
+  return res.data;
+}
+
 export async function logoutUser() {
   const res = await client.post('/auth/logout');
   return res.data;

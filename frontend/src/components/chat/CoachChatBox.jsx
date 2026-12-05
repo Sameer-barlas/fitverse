@@ -253,7 +253,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
           <div className="relative shrink-0">
             <div className="h-10 w-10 rounded-xl overflow-hidden border border-indigo-500/40 p-0.5 bg-gradient-to-tr from-indigo-500 to-purple-500">
               <img
-                src="/images/ai-trainer-male.jpg"
+                src="/images/ai-trainer-male.webp"
                 alt="Coach Alex"
                 className="w-full h-full object-cover object-top rounded-[10px]"
               />
@@ -341,7 +341,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
                   {msg.role !== 'user' && (
                     <div className="h-6 w-6 rounded-lg overflow-hidden shrink-0 mb-1 border border-indigo-400/30">
                       <img
-                        src="/images/ai-trainer-male.jpg"
+                        src="/images/ai-trainer-male.webp"
                         alt="Coach Alex"
                         className="w-full h-full object-cover"
                       />
@@ -412,7 +412,7 @@ export default function CoachChatBox({ onClose, initialPrompt = '' }) {
               <div className="flex items-end gap-2 max-w-[80%]">
                 <div className="h-6 w-6 rounded-lg overflow-hidden shrink-0 border border-indigo-400/30">
                   <img
-                    src="/images/ai-trainer-male.jpg"
+                    src="/images/ai-trainer-male.webp"
                     alt="Coach Alex"
                     className="w-full h-full object-cover"
                   />

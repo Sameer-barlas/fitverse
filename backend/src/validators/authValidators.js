@@ -29,3 +29,11 @@ export const loginSchema = {
     password: z.string({ required_error: 'Password is required' }).min(1, 'Password is required'),
   }),
 };
+
+export const googleAuthSchema = {
+  body: z.object({
+    credential: z
+      .string({ required_error: 'Google credential is required' })
+      .min(1, 'Google credential is required'),
+  }),
+};

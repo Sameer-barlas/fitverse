@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.vercel.fytrova",
+      "sha256_cert_fingerprints": [
+        "99:EA:54:3C:8A:39:F8:54:33:C6:AF:3E:85:C9:02:31:B4:C9:B8:D1:FB:A5:CE:90:FE:8B:02:21:6E:71:AD:D2"
+      ]
+    }
+  }
+]

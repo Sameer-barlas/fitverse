@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.js';
 import { User } from '../src/models/User.js';
+import * as googleAuthService from '../src/services/googleAuthService.js';
+import { ApiError } from '../src/utils/ApiError.js';
 
 describe('Auth routes: Register, Login, Me, Logout, Rate limits', () => {
   it('registers a user successfully with hashed password and httpOnly cookie', async () => {
@@ -177,5 +179,82 @@ describe('Auth routes: Register, Login, Me, Logout, Rate limits', () => {
 
     expect(res.status).toBe(429);
     expect(res.body.error.code).toBe('RATE_LIMITED');
+  });
+});
+
+describe('Google OAuth: POST /api/auth/google', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('creates a new user for a verified Google account and sets httpOnly cookie', async () => {
+    vi.spyOn(googleAuthService, 'verifyGoogleIdToken').mockResolvedValue({
+      googleId: 'google-sub-123',
+      email: 'googleuser@example.com',
+      name: 'Google User',
+      avatar: 'https://example.com/avatar.png',
+    });
+
+    const res = await request(app).post('/api/auth/google').send({
+      credential: 'mock-id-token',
+    });
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.user.email).toBe('googleuser@example.com');
+    expect(res.body.data.user.name).toBe('Google User');
+    expect(res.body.data.user.googleId).toBeUndefined();
+    expect(res.body.data.user.password).toBeUndefined();
+    expect(res.headers['set-cookie'][0]).toContain('token=');
+
+    const dbUser = await User.findOne({ email: 'googleuser@example.com' }).select('+googleId');
+    expect(dbUser).not.toBeNull();
+    expect(dbUser.googleId).toBe('google-sub-123');
+    expect(dbUser.emailVerified).toBe(true);
+  });
+
+  it('safely links a verified Google login to an existing email/password account without creating duplicates', async () => {
+    const regRes = await request(app).post('/api/auth/register').send({
+      name: 'Existing User',
+      email: 'linked@example.com',
+      password: 'password123',
+    });
+    const originalId = regRes.body.data.user.id;
+
+    vi.spyOn(googleAuthService, 'verifyGoogleIdToken').mockResolvedValue({
+      googleId: 'google-sub-linked',
+      email: 'linked@example.com',
+      name: 'Existing User Google',
+    });
+
+    const googleRes = await request(app).post('/api/auth/google').send({
+      credential: 'mock-id-token',
+    });
+
+    expect(googleRes.status).toBe(200);
+    expect(googleRes.body.data.user.id).toBe(originalId);
+
+    const count = await User.countDocuments({ email: 'linked@example.com' });
+    expect(count).toBe(1);
+
+    // Existing email/password login still works after linking
+    const pwLogin = await request(app).post('/api/auth/login').send({
+      email: 'linked@example.com',
+      password: 'password123',
+    });
+    expect(pwLogin.status).toBe(200);
+    expect(pwLogin.body.data.user.id).toBe(originalId);
+  });
+
+  it('rejects unverified Google email', async () => {
+    vi.spyOn(googleAuthService, 'verifyGoogleIdToken').mockRejectedValue(
+      new ApiError(403, 'GOOGLE_EMAIL_UNVERIFIED', 'Please verify your email with Google before signing in'),
+    );
+
+    const res = await request(app).post('/api/auth/google').send({
+      credential: 'mock-unverified-token',
+    });
+
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('GOOGLE_EMAIL_UNVERIFIED');
   });
 });

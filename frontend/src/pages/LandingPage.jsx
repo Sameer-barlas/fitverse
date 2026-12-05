@@ -10,6 +10,7 @@ import HowItWorksSection from '../components/landing/HowItWorksSection.jsx';
 import WhyFytrovaSection from '../components/landing/WhyFytrovaSection.jsx';
 import TestimonialsSection from '../components/landing/TestimonialsSection.jsx';
 import FaqSection from '../components/landing/FaqSection.jsx';
+import DownloadAppSection from '../components/landing/DownloadAppSection.jsx';
 import CtaBannerSection from '../components/landing/CtaBannerSection.jsx';
 
 export default function LandingPage() {
@@ -47,13 +48,13 @@ export default function LandingPage() {
 
           {/* Nav links (desktop) */}
           <nav className="hidden md:flex items-center gap-7 text-sm" style={{ color: 'rgba(255,255,255,0.45)' }}>
-            {['#features', '#how-it-works', '#faq'].map((href, i) => (
+            {['#features', '#how-it-works', '#download', '#faq'].map((href, i) => (
               <a
                 key={href}
                 href={href}
                 className="transition-colors hover:text-white"
               >
-                {['Features', 'How It Works', 'FAQ'][i]}
+                {['Features', 'How It Works', 'Download App', 'FAQ'][i]}
               </a>
             ))}
           </nav>
@@ -107,6 +108,7 @@ export default function LandingPage() {
         <WhyFytrovaSection />
         <TestimonialsSection />
         <div id="faq"><FaqSection /></div>
+        <div id="download"><DownloadAppSection /></div>
         <CtaBannerSection user={user} />
       </main>
 
@@ -133,9 +135,9 @@ export default function LandingPage() {
 
             {/* Links */}
             <div className="flex gap-6 text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>
-              {['#features', '#how-it-works', '#faq'].map((href, i) => (
+              {['#features', '#how-it-works', '#download', '#faq'].map((href, i) => (
                 <a key={href} href={href} className="hover:text-white/60 transition-colors">
-                  {['Features', 'How It Works', 'FAQ'][i]}
+                  {['Features', 'How It Works', 'Download App', 'FAQ'][i]}
                 </a>
               ))}
             </div>

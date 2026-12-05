@@ -36,7 +36,7 @@ export default function GlobalCoachWidget() {
           <div className="relative shrink-0">
             <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-full overflow-hidden p-0.5 bg-gradient-to-tr from-indigo-500 via-purple-500 to-emerald-400 shadow-md">
               <img
-                src="/images/ai-trainer-male.jpg"
+                src="/images/ai-trainer-male.webp"
                 alt="Coach Alex"
                 className="w-full h-full object-cover object-top rounded-full"
               />
